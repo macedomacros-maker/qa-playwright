@@ -21,3 +21,10 @@ test("login com usuario errado", async ({ page }) => {
   await page.click("button[type=submit]")
   await expect(page.locator("#flash")).toContainText("Your username is invalid!")
 })
+test("login com usuario e senha vazios", async ({ page }) => {
+  await page.goto("https://the-internet.herokuapp.com/login")
+  await page.fill("#username", "")
+  await page.fill("#password", "")
+  await page.click("button[type=submit]")
+  await expect(page.locator("#flash")).toContainText("Your username is invalid!")
+})
